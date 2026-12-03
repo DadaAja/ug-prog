@@ -2,12 +2,16 @@
 
 int main(void)
 {
-    int cote;
 
-    cote = 5;
+    int i;
 
-    printf("Perimetre : %d\n", cote * 4);
-    printf("Surface : %d\n", cote * cote);
+    i = 42;
+
+    while (i <= 1337)
+    {
+        printf("%d ", i);
+        i = i + 2;
+    }
 
     return 0;
 }

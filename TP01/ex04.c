@@ -1,21 +1,43 @@
 #include <stdio.h>
+#include <math.h>
 
 int main(void)
 {
-    int T;
-    int heures;
-    int minutes;
-    int secondes;
+    int a;
+    int b;
+    int c;
+    double delta;
 
-    T = 903219;
+    double x1;
+    double x2;
 
-    heures = T / 3600;
-    minutes = (T % 3600) / 60;
-    secondes = T % 60;
+    a = 1;
+    b = -5;
+    c = 6;
 
-    printf("%d\n", heures);
-    printf("%d\n", minutes);
-    printf("%d\n", secondes);
+    delta = b * b - 4 * a * c;
+
+    printf("Delta = %f\n" , delta);
+
+    if (delta > 0)
+    {
+        x1 = (-b -sqrt (delta)) / (2.0 * a);
+        x2 = (-b + sqrt(delta)) / (2.0 * a);
+
+        printf("Il existe 2 solutions\n");
+        printf("x1 = %f\n", x1);
+        printf("x2 = %f\n", x2);
+    }
+    else if (delta == 0)
+    {
+        x1 = -b / (2.0 * a);
+        printf("Il existe 1 solution\n");
+        printf("x = %f\n", x1);
+    }
+    else
+    {
+        printf("Il n'existe aucune solution\n");
+    }
 
     return 0;
 }
