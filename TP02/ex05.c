@@ -1,28 +1,31 @@
 #include <stdio.h>
 
-void ft_print_even_odd(int start, int end)
+static void ft_print_line(int start, int end, int even)
 {
-    int i;
+    int printed;
 
-    i = start;
-    while (i <= end)
+    printed = 0;
+    while (start <= end)
     {
-        if (i % 2 == 0)
-            printf("Even : %d\n", i);
-        i++;
+        if ((start % 2 == 0) == even)
+        {
+            if (printed == 0 && even == 1)
+                printf("Even : ");
+            if (printed == 0 && even == 0)
+                printf("Odd : ");
+            printf("%d", start);
+            printed = 1;
+        }
+        if (start == end)
+            break;
+        start++;
     }
-    i = start;
-    while (i <= end)
-    {
-        if (i % 2 != 0)
-            printf("Odd : %d\n", i);
-        i++;
-    }
+    if (printed == 1)
+        printf("\n");
 }
 
-int main(void)
+void ft_print_even_odd(int start, int end)
 {
-    ft_print_even_odd(1, 10);
-    ft_print_even_odd(2, 8);
-    return (0);
+    ft_print_line(start, end, 1);
+    ft_print_line(start, end, 0);
 }
